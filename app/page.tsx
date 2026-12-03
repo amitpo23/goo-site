@@ -1,5 +1,6 @@
 import Contours, { type Peak } from '../components/Contours';
 import { audience, bring, clients, contact, method, pillars, projects, steps, ventures } from '../content/site';
+import { departments, positioning } from './departments-data';
 
 // הפסגות במפה שבפתיח. x,y ביחידות של המפה (1200 על 900).
 const heroPeaks: (Peak & { label: string; href: string })[] = [
@@ -57,6 +58,7 @@ export default function Home() {
           </a>
           <nav aria-label="ניווט ראשי">
             <a href="#approach">מי אנחנו</a>
+            <a href="#departments">מחלקות</a>
             <a href="#pillars">מה אנחנו עושים</a>
             <a href="#ventures">מיזמים</a>
             <a href="#projects">לקוחות</a>
@@ -138,6 +140,49 @@ export default function Home() {
               </li>
             ))}
           </ul>
+        </section>
+
+        <section className="departments" id="departments">
+          <div className="wrap">
+            <div className="departments-intro">
+              <div>
+                <p className="eyebrow">חמש מחלקות, מטרה אחת</p>
+                <h2>המחלקות שלנו.</h2>
+              </div>
+              <p>
+                אנחנו מחברים מומחיות פיננסית, טכנולוגית ועסקית כדי לבנות מהלכים ממוקדים שאפשר
+                לבחון, לשפר ולהרחיב.
+              </p>
+            </div>
+
+            <ul className="positioning-line" aria-label="הגישה של GOO">
+              {positioning.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+
+            <ol className="department-cards">
+              {departments.map((department) => (
+                <li key={department.slug}>
+                  <article>
+                    <span className="department-number" aria-hidden="true">
+                      {department.number}
+                    </span>
+                    <h3>{department.name}</h3>
+                    <p className="department-tagline">{department.tagline}</p>
+                    <ul>
+                      {department.bullets.slice(0, 3).map((bullet) => (
+                        <li key={bullet}>{bullet}</li>
+                      ))}
+                    </ul>
+                    <a className="department-link" href={`/${department.slug}`}>
+                      לעמוד המחלקה <span aria-hidden="true">←</span>
+                    </a>
+                  </article>
+                </li>
+              ))}
+            </ol>
+          </div>
         </section>
 
         <section className="partners wrap" id="pillars">

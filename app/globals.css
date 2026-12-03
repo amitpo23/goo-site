@@ -394,6 +394,147 @@ a:focus-visible {
   color: var(--ink-soft);
 }
 
+/* חמש המחלקות */
+
+.departments {
+  padding-block: var(--gap);
+  background: var(--white);
+}
+
+.departments-intro {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: end;
+}
+
+.departments-intro h2 {
+  margin-top: 12px;
+}
+
+.departments-intro > p {
+  max-width: 30em;
+  color: var(--ink-soft);
+}
+
+.positioning-line {
+  margin-top: 48px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-block: 1px solid var(--mist);
+}
+
+.positioning-line li {
+  position: relative;
+  padding: 22px 28px;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.positioning-line li::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: 0;
+  top: 27px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--sun);
+}
+
+.department-cards {
+  margin-top: 32px;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 18px;
+}
+
+.department-cards > li {
+  grid-column: span 2;
+}
+
+.department-cards > li:nth-child(n + 4) {
+  grid-column: span 3;
+}
+
+.department-cards article {
+  height: 100%;
+  min-height: 390px;
+  display: flex;
+  flex-direction: column;
+  padding: 30px;
+  border: 1px solid var(--mist);
+  border-radius: 22px;
+  background: var(--sky);
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.department-cards article:hover {
+  transform: translateY(-4px);
+  border-color: var(--cobalt);
+  box-shadow: 0 18px 45px -32px rgba(15, 26, 54, 0.65);
+}
+
+.department-number {
+  font-family: var(--display);
+  font-size: 20px;
+  font-weight: 900;
+  color: var(--cobalt);
+}
+
+.department-cards h3 {
+  margin-top: 26px;
+  font-size: clamp(30px, 3.2vw, 44px);
+  overflow-wrap: anywhere;
+}
+
+.department-tagline {
+  margin-top: 12px;
+  min-height: 3.4em;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.department-cards article ul {
+  margin-top: 22px;
+  display: grid;
+  gap: 8px;
+  color: var(--ink-soft);
+  font-size: 15px;
+}
+
+.department-cards article ul li {
+  position: relative;
+  padding-inline-start: 18px;
+}
+
+.department-cards article ul li::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: 0;
+  top: 0.75em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--sun);
+}
+
+.department-link {
+  margin-top: auto;
+  padding-top: 28px;
+  font-weight: 600;
+  color: var(--cobalt);
+}
+
+.department-link span {
+  display: inline-block;
+  transition: transform 0.15s ease;
+}
+
+.department-link:hover span {
+  transform: translateX(-4px);
+}
+
 
 
 
@@ -936,6 +1077,260 @@ a:focus-visible {
   color: var(--ink-soft);
 }
 
+/* עמודי מחלקות */
+
+.department-header nav a[aria-current='page'] {
+  color: var(--cobalt);
+  font-weight: 600;
+}
+
+.department-page {
+  overflow: hidden;
+}
+
+.department-hero {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  min-height: min(760px, calc(100svh - 72px));
+  padding-block: clamp(88px, 12vw, 160px);
+  background: var(--night);
+  color: var(--white);
+}
+
+.department-glow {
+  position: absolute;
+  inset: -30% -18% auto auto;
+  width: min(760px, 75vw);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(36, 71, 249, 0.72), rgba(36, 71, 249, 0) 68%);
+  filter: blur(8px);
+}
+
+.department-hero-inner {
+  position: relative;
+}
+
+.department-kicker {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-weight: 600;
+  color: var(--night-soft);
+}
+
+.department-kicker span {
+  color: var(--sun);
+  font-family: var(--display);
+  font-size: 24px;
+  font-weight: 900;
+}
+
+.department-hero h1 {
+  margin-top: 28px;
+  max-width: 10em;
+  font-size: clamp(52px, 8vw, 116px);
+  font-weight: 900;
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+}
+
+.department-hero-inner > p:not(.department-kicker) {
+  margin-top: 30px;
+  max-width: 38em;
+  font-size: clamp(19px, 1.8vw, 24px);
+  color: var(--night-soft);
+}
+
+.department-hero .btn {
+  margin-top: 38px;
+}
+
+.department-overview {
+  padding-block: var(--gap);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.department-overview article {
+  padding: clamp(28px, 4vw, 52px);
+  border: 1px solid var(--mist);
+  border-radius: 22px;
+  background: var(--white);
+}
+
+.department-overview h2 {
+  margin-top: 16px;
+  font-size: clamp(30px, 3.4vw, 46px);
+  line-height: 1.15;
+}
+
+.department-overview article > p:last-child {
+  margin-top: 24px;
+  color: var(--ink-soft);
+}
+
+.department-services {
+  padding-block: var(--gap);
+  background: var(--white);
+}
+
+.service-cards {
+  margin-top: 56px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.service-cards li {
+  min-height: 250px;
+  padding: 28px;
+  border: 1px solid var(--mist);
+  border-radius: 22px;
+  background: var(--sky);
+}
+
+.service-cards li > span {
+  color: var(--cobalt);
+  font-family: var(--display);
+  font-size: 18px;
+  font-weight: 900;
+}
+
+.service-cards h3 {
+  margin-top: 42px;
+  font-size: clamp(24px, 2.3vw, 32px);
+  line-height: 1.15;
+}
+
+.service-cards p {
+  margin-top: 12px;
+  color: var(--ink-soft);
+}
+
+.department-benefits {
+  padding-block: var(--gap);
+  background: var(--night);
+  color: var(--white);
+}
+
+.department-benefits-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: start;
+}
+
+.department-benefits .eyebrow {
+  color: var(--sun);
+}
+
+.department-benefits h2 {
+  margin-top: 16px;
+}
+
+.department-benefits ul {
+  border-top: 1px solid var(--night-line);
+}
+
+.department-benefits li {
+  position: relative;
+  padding: 20px 34px 20px 0;
+  border-bottom: 1px solid var(--night-line);
+  font-size: clamp(18px, 2vw, 23px);
+  font-weight: 500;
+}
+
+.department-benefits li::before {
+  content: '✓';
+  position: absolute;
+  inset-inline-start: 0;
+  color: var(--sun);
+  font-weight: 700;
+}
+
+.department-switcher {
+  padding-block: var(--gap);
+}
+
+.department-switcher h2 {
+  margin-top: 12px;
+}
+
+.department-switcher nav {
+  margin-top: 48px;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  border-block: 1px solid var(--mist);
+}
+
+.department-switcher a {
+  min-width: 0;
+  padding: 24px 20px;
+  border-inline-start: 1px solid var(--mist);
+}
+
+.department-switcher a:first-child {
+  border-inline-start: 0;
+}
+
+.department-switcher a[aria-current='page'] {
+  background: var(--white);
+}
+
+.department-switcher a > span {
+  display: block;
+  color: var(--cobalt);
+  font-family: var(--display);
+  font-weight: 900;
+}
+
+.department-switcher strong {
+  display: block;
+  margin-top: 10px;
+  font-family: var(--display);
+  font-size: 22px;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+.department-switcher small {
+  display: block;
+  margin-top: 8px;
+  color: var(--ink-soft);
+  line-height: 1.5;
+}
+
+.department-cta {
+  padding-block: var(--gap);
+  background: var(--cobalt);
+  color: var(--white);
+}
+
+.department-cta .eyebrow {
+  color: var(--sun);
+}
+
+.department-cta h2 {
+  margin-top: 14px;
+  max-width: 12em;
+  font-size: clamp(44px, 7vw, 96px);
+  line-height: 1;
+}
+
+.department-cta p:not(.eyebrow) {
+  margin-top: 24px;
+  max-width: 34em;
+  font-size: 20px;
+}
+
+.department-cta .actions {
+  margin-top: 36px;
+}
+
 @media (max-width: 900px) {
   .site-header nav {
     display: none;
@@ -961,13 +1356,62 @@ a:focus-visible {
   }
 
   .depts-grid,
+  .departments-intro,
+  .positioning-line,
   .section-head,
   .partners,
   .team,
   .leads,
   .how ol,
-  .method-grid {
+  .method-grid,
+  .department-overview,
+  .department-benefits-inner {
     grid-template-columns: 1fr;
+  }
+
+  .department-cards {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .department-cards > li,
+  .department-cards > li:nth-child(n + 4) {
+    grid-column: auto;
+  }
+
+  .department-cards > li:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .department-cards article {
+    min-height: 360px;
+  }
+
+  .positioning-line {
+    gap: 0;
+  }
+
+  .positioning-line li + li {
+    border-top: 1px solid var(--mist);
+  }
+
+  .service-cards {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .department-benefits-inner {
+    gap: 48px;
+  }
+
+  .department-switcher nav {
+    grid-template-columns: 1fr 1fr;
+    border-block: 0;
+    gap: 12px;
+  }
+
+  .department-switcher a,
+  .department-switcher a:first-child {
+    border: 1px solid var(--mist);
+    border-radius: 16px;
   }
 
   .lead {
@@ -1028,6 +1472,56 @@ a:focus-visible {
   .site-footer {
     flex-wrap: wrap;
     gap: 8px 20px;
+  }
+}
+
+@media (max-width: 620px) {
+  .wrap {
+    width: min(100% - 32px, 1200px);
+  }
+
+  .header-row {
+    gap: 12px;
+  }
+
+  .department-cards,
+  .service-cards,
+  .department-switcher nav {
+    grid-template-columns: 1fr;
+  }
+
+  .department-cards > li:last-child {
+    grid-column: auto;
+  }
+
+  .department-cards article {
+    min-height: 0;
+  }
+
+  .department-tagline {
+    min-height: 0;
+  }
+
+  .department-header .btn-small {
+    padding-inline: 15px;
+    font-size: 14px;
+  }
+
+  .department-hero {
+    min-height: 0;
+  }
+
+  .department-hero h1 {
+    font-size: clamp(46px, 15vw, 68px);
+  }
+
+  .service-cards li {
+    min-height: 0;
+  }
+
+  .department-switcher a,
+  .department-switcher a:first-child {
+    border-radius: 14px;
   }
 }
 
